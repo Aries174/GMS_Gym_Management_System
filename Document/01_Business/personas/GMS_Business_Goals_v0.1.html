@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Goals - GMS Project (Gym Management System)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #0f766e; /* Teal accent for Fitness/Gym */
+            --text-main: #334155;
+            --border: #e2e8f0;
+            --text-vi: #64748b;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: var(--text-main); line-height: 1.6; padding: 2rem; }
+        .doc-container { max-width: 900px; margin: 0 auto; background: white; padding: 4rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-top: 6px solid var(--accent); border-radius: 8px; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+        .title { font-size: 2.2rem; margin: 0 0 0.5rem 0; color: var(--primary); }
+        .sub-title { color: #64748b; font-size: 1.1rem; }
+        .status-draft { display: inline-block; background: #f0fdfa; color: #0f766e; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem; font-weight: bold; border: 1px solid #ccfbf1;}
+        h2 { color: var(--primary); font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-top: 2.5rem; }
+        .grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+        .card { border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; background: #f8fafc; }
+        .card h3 { color: #0f766e; margin-top: 0; display: flex; flex-direction: column; gap: 0.2rem;}
+        .card h3 span.vi { font-size: 0.9rem; color: #475569; font-weight: normal; }
+        .metric-badge { background: #ccfbf1; color: #115e59; padding: 0.3rem 0.6rem; border-radius: 4px; font-weight: bold; font-size: 1.2rem; display: inline-block; margin-bottom: 1rem;}
+        ul { padding-left: 1.5rem; margin-bottom: 0;}
+        .vi-text { font-size: 0.9rem; color: var(--text-vi); display: block; margin-top: 0.2rem; }
+        .main-text { font-weight: 500; color: #334155; margin-bottom: 0.2rem; }
+        .list-item { margin-bottom: 1rem; }
+        .oath-box { background: #f0fdfa; border-left: 4px solid #14b8a6; padding: 1.5rem; margin-top: 2.5rem; }
+        .full-width { grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+    <div class="doc-container">
+        <div class="header">
+            <div>
+                <h1 class="title">Business Goals & KPIs</h1>
+                <div class="vi-text" style="font-size: 1.2rem;">Danh sách Mục tiêu Kinh doanh & KPIs</div>
+                <div class="sub-title" style="margin-top: 0.7rem;">As-Is Context & To-Be Goals for GMS Project</div>
+                <div class="vi-text">Khảo sát Nhận diện Hệ thống Hiện trạng (As-Is) & Định hướng Mục tiêu Chiến lược (To-Be) GMS</div>
+            </div>
+            <div>
+                <span class="status-draft">Version: v0.2 (MVP Tier)</span>
+            </div>
+        </div>
+
+        <h2>1. Operational Bottlenecks - As-Is Context <br><span class="vi-text" style="font-size: 1rem; font-weight: normal;">Nhận diện Điểm nghẽn Vận hành (As-Is)</span></h2>
+        <p class="main-text">Based on an operational analysis of a standard SMB fitness facility (single branch, operating without automated access control turnstiles), the organization is experiencing critical systemic vulnerabilities regarding membership compliance tracking and client retention:</p>
+        <p class="vi-text" style="margin-bottom: 1rem;">Dựa trên phân tích vận hành của một cơ sở Fitness/Gym quy mô vừa và nhỏ (SMB - 1 chi nhánh, vận hành không tích hợp hệ thống cổng từ kiểm soát ra vào tự động), mô hình đang bộc lộ những lỗ hổng quản trị nghiêm trọng về theo dõi tuân thủ quyền hội viên và tỷ lệ duy trì khách hàng (Retention Rate):</p>
+        
+        <ul>
+            <li class="list-item">
+                <strong class="main-text">Unauthorized Access & Expired Membership Exploitation:</strong> Front-desk personnel lack real-time digital verification capabilities. Consequently, members frequently bypass entry protocols with expired memberships, utilizing facility resources unauthorized out of administrative oversight.<br>
+                <span class="vi-text"><strong>Xâm phạm Quyền Truy cập & Tập luyện Quá hạn (Tập "Chui"):</strong> Bộ phận Lễ tân thiếu công cụ xác thực kỹ thuật số theo thời gian thực (real-time). Hậu quả là, hội viên thường xuyên qua mặt quy trình kiểm soát với thẻ đã hết hạn, khai thác tài nguyên phòng tập trái phép dài ngày do sự thiếu sót của quản lý hành chính.</span>
+            </li>
+            <li class="list-item">
+                <strong class="main-text">Discrepancies in Personal Training (PT) Session Reconciliation:</strong> High-ticket Personal Training tier packages are manually tracked via physical punch cards. Card misplacement or inconsistent log updates trigger frequent disputes between clients and trainers regarding remaining session balances, severely eroding brand trust.<br>
+                <span class="vi-text"><strong>Tranh chấp Cấn trừ Khối lượng Gói Tập PT:</strong> Các gói dịch vụ Giá trị cao (Huấn luyện viên Cá nhân) đang được theo dõi thủ công bằng thẻ giấy. Việc thất lạc thẻ hoặc không tích buổi kịp thời làm nảy sinh mâu thuẫn đối soát buổi tập giữa Khách hàng và HLV, gây tổn hại nghiêm trọng đến tài sản thương hiệu.</span>
+            </li>
+            <li class="list-item">
+                <strong class="main-text">Reactive Renewal Processes & Cash Flow Hemorrhage:</strong> Administration identifies expired subscriptions purely in retrospect during End-of-Month (EOM) audits. This reactive approach consistently misses critical proactive upselling windows, resulting in daily revenue leakage.<br>
+                <span class="vi-text"><strong>Tái tục Thụ động & Rò rỉ Dòng tiền (Cash Flow):</strong> Khối Hành chính chỉ phát hiện thẻ hội viên hết hạn theo cách hồi tố (sau sự việc) thông qua rà soát báo cáo cuối tháng (EOM). Lỗ hổng thụ động này khiến trung tâm tuột mất các "thời điểm vàng" để tư vấn tái tục (Renewal/Upsell) trước khi khách hàng muốn rời đi, dẫn đến sự hao hụt dòng tiền âm ỉ triền miên hằng ngày.</span>
+            </li>
+        </ul>
+
+        <h2>2. Strategic Business Goals (Phase 1 MVP) <br><span class="vi-text" style="font-size: 1rem; font-weight: normal;">Mục tiêu Kinh doanh Chiến lược (Phân đoạn MVP 1)</span></h2>
+        <p class="main-text">The Gym Management System (GMS) is architected to function as a rigorous digital checkpoint framework. It focuses on structurally securing operational revenue and guaranteeing absolute PT-Client session transparency, explicitly bypassing the need for high-CapEx biometric hardware integrations:</p>
+        <p class="vi-text" style="margin-bottom: 1rem;">Hệ thống Quản trị Phòng tập (GMS) được kiến trúc hóa để đóng vai trò như một "hàng rào số" thiết quân luật. Cấu trúc cốt lõi nhằm bảo vệ vững chắc kết quả doanh thu vận hành và minh bạch hóa tuyệt đối dữ liệu đối soát buổi PT, đặc biệt KHÔNG đòi hỏi sự tích hợp của các thiết bị phần cứng (cổng từ sinh trắc học, thẻ từ vật lý) đắt đỏ tốn kém chi phí (CapEx):</p>
+
+        <div class="grid-cards">
+            <!-- G1 -->
+            <div class="card full-width">
+                <h3>1. Digitize Membership Access Compliance<span class="vi">Số hóa Cấp phép Quyền Truy cập Hội viên</span></h3>
+                <div class="metric-badge">Zero Unauthorized Entry Incidents</div>
+                <p class="vi-text" style="margin-bottom: 1rem;">Lọc bỏ 100% Sự cố Truy cập Trái phép</p>
+                <p class="main-text">Enact strict authorization paradigms ensuring every floor entrant possesses a cryptographically valid, actively sustained subscription.</p>
+                <p class="vi-text" style="margin-bottom: 1rem;">Thiết lập kỷ luật vận hành khắt khe, đảm bảo 100% cá nhân bước vào không gian tập luyện đều sở hữu chứng thực quyền truy cập hợp lệ và đã hoàn tất thanh toán.</p>
+                <ul>
+                    <li class="list-item">
+                        <strong>Goal:</strong> Deploy a frictionless digital Check-In portal (utilizing Phone Number lookup or Virtual Mobile Barcodes). The UI instantly generates binary visual cues (Green: Active / Red: Expired) to streamline front-desk authorization under 1 second.<br>
+                        <span class="vi-text"><strong>Mục tiêu:</strong> Triển khai nền tảng Check-in điện tử trơn tru (xác thực qua SĐT hoặc quét Virtual Barcode trên thiết bị di động). Hệ thống trả về trạng thái kiểm duyệt nhị phân trực quan lập tức (Xanh lá: Kích hoạt / Đỏ: Quá hạn), giúp Lễ tân ra quyết định "Chặn/Cho qua" chuẩn xác trong chưa tới 1 giây thao tác.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- G2 -->
+            <div class="card">
+                <h3>2. Algorithmic PT Session Reconciliation<span class="vi">Cấn trừ Nhất quán Khối lượng Buổi tập PT</span></h3>
+                <div class="metric-badge">100% Session Tracking Integrity</div>
+                <p class="vi-text" style="margin-bottom: 1rem;">Đảm bảo 100% Tính Toàn vẹn Dữ liệu Số chốt</p>
+                <p class="main-text">Digitally standardize the execution logging of high-ticket Personal Training inventory.</p>
+                <p class="vi-text" style="margin-bottom: 1rem;">Chuẩn hóa dữ liệu toàn hệ thống vòng lặp ghi nhận tiêu hao cho siêu phẩm giá trị cao (Gói tập PT cá nhân).</p>
+                <ul>
+                    <li class="list-item">
+                        <strong>Goal:</strong> Automate PT session countdown logic. Post-session, the Trainer digitally triggers a deduction via the mobile-web UI, instantly dispatching an irrefutable ledger update (Notification) straight to the Client.<br>
+                        <span class="vi-text"><strong>Mục tiêu:</strong> Số hóa thuật toán đếm ngược gói tập. Ngay sau khi hoàn thành buổi tập, HLV thao tác xác nhận tiêu hao trừ 1 buổi bằng giao diện mobile, tự động đẩy đi một lệnh thông báo đối soát không thể đảo ngược (Ledger) thẳng đến cơ sở dữ liệu và thiết bị Khách hàng.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- G3 -->
+            <div class="card">
+                <h3>3. Proactive Membership Renewal Pipeline<span class="vi">Chuỗi Động lực Tái tục Đầu vào</span></h3>
+                <div class="metric-badge">Increase Member Retention by 20%</div>
+                <p class="vi-text" style="margin-bottom: 1rem;">Tối ưu Tăng cường 20% Tỷ lệ Tái tục (Retention Rate)</p>
+                <p class="main-text">Empower administrative staff dynamically to pivot into proactive sales operators, preserving forward cash flow.</p>
+                <p class="vi-text" style="margin-bottom: 1rem;">Chuyển hóa khối Hành chính bảo thủ thành lực lượng Bán hàng có chủ đích, trực diện bảo vệ thành trì dòng tiền lưu động định kỳ.</p>
+                <ul>
+                    <li class="list-item">
+                        <strong>Goal:</strong> Engineer an administrative dashboard to automatically visually flag memberships nearing expiration precisely within a 7-day window. This equips staff to execute strategic retention offers dynamically prior to client churn.<br>
+                        <span class="vi-text"><strong>Mục tiêu:</strong> Thiết kế Giao diện Điều hành (Dashboard) gắn kèm thuật toán nhận diện và cảnh báo đỏ tự động danh sách Hội viên chuẩn bị đáo hạn ở biên độ chu kỳ 7 ngày. Cơ chế cung cấp công cụ sắc bén cho nhân sự áp dụng các chính sách chốt sales tái tục chiến lược *trước khi* người dùng kịp đưa ra quyết định chuyển rời sang hệ thống phòng tập khác.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="oath-box">
+            <p style="margin: 0; color: #115e59; line-height: 1.6;">
+                <strong>Project Oath:</strong> "The GMS architecture definitively rejects superficial fitness gamification in favor of operational rigor. It acts comprehensively as an automated digital gatekeeper—its categorical missions are mandating that facility utility continuously and accurately aligns with realized revenue, and forging an unbreakable chain of trust between Premium Trainers and Clients through irrefutable data transparency." - <i>BA Leader / Product Manager</i>
+                <br><br>
+                <span class="vi-text"><strong>Tuyên ngôn Dự án:</strong> "Kiến trúc thiết kế GMS kiên quyết khước từ việc đầu tư lan man vào các tính năng bề nổi. GMS định vị định hình vai trò là một Người Gác Cổng (Gatekeeper) kỹ thuật số lạnh lùng chuẩn xác - với hai sứ mệnh sống còn không thể chối cãi: (1) thiết lập nguyên tắc công suất tiêu thụ cơ sở vật chất luôn phải tỷ lệ thuận tức thời với tiền mặt dòng chảy thanh toán vào (Membership Paid), và (2) rèn đúc một khế ước niềm tin không thể phá vỡ giữa đội ngũ PT và Đối tác Khách hàng thượng lưu bằng dữ liệu đối soát minh bạch tuyệt đối." - <i>BA Leader / Product Manager</i></span>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

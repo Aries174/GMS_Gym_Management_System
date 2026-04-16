@@ -1,0 +1,34 @@
+flowchart TD
+    %% Styling
+    classDef system fill:#0f766e,stroke:#042f2e,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef actor fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a,font-weight:bold;
+    classDef external fill:#fef3c7,stroke:#92400e,stroke-width:2px,color:#92400e,font-weight:bold;
+
+    %% Core System
+    GMS(("GMS System\n(Gym Management System)")):::system
+
+    %% Actors & External Systems
+    Owner["Gym Owner / Director"]:::actor
+    Receptionist["Front-Desk Receptionist"]:::actor
+    PT["Personal Trainer (PT)"]:::actor
+    Member["Gym Member / Client"]:::actor
+    NotifAPI["Notification Gateway\n(Zalo ZNS / SMS / API)"]:::external
+
+    %% Data flow from Owner
+    Owner -- "Define business rules & request reports" --> GMS
+    GMS -- "Data dashboard (7-day renewal alerts,\nActive members, PT reports)" --> Owner
+
+    %% Data flow from Receptionist
+    Receptionist -- "Submit check-in data\n(Phone number / Scan virtual barcode)" --> GMS
+    GMS -- "Return access validation result\n(Green/Red - Response < 1 second)" --> Receptionist
+    
+    %% Data flow from PT
+    PT -- "Submit session deduction request\n(Log session via Web/Mobile)" --> GMS
+    GMS -- "Confirm successful session deduction &\nUpdate ledger data" --> PT
+
+    %% Notification flow
+    GMS -- "Trigger system events\n(PT balance deduction, Renewal reminders)" --> NotifAPI
+    NotifAPI -- "Deliver messages via Zalo/SMS\nin real-time" --> Member
+
+    %% Indirect interaction
+    Member -. "Provide identifier\n(Virtual barcode / Phone number)" .-> Receptionist

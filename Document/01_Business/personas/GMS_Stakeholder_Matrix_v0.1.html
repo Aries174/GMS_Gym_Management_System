@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stakeholder Matrix - GMS Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --text-main: #334155;
+            --border: #e2e8f0;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: var(--text-main); line-height: 1.6; padding: 2rem; }
+        .doc-container { max-width: 1000px; margin: 0 auto; background: white; padding: 4rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-top: 6px solid #0f766e; border-radius: 8px; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+        .title { font-size: 2.2rem; margin: 0 0 0.5rem 0; color: var(--primary); }
+        .status-draft { display: inline-block; background: #f0fdfa; color: #0f766e; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem; font-weight: bold; border: 1px solid #ccfbf1;}
+        table { width: 100%; border-collapse: collapse; margin-top: 2rem;}
+        th, td { border: 1px solid var(--border); padding: 1rem; text-align: left; }
+        th { background: #f8fafc; color: var(--primary); font-weight: 600; position: sticky; top: 0;}
+        h2 { color: var(--primary); font-size: 1.4rem; margin-top: 0; }
+        .tag { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; text-align: center; width: 60px; }
+        .high { background: #fee2e2; color: #991b1b; }
+        .medium { background: #fef3c7; color: #92400e; }
+        .low { background: #dcfce7; color: #166534; }
+        .role { background: #f0fdfa; color: #0f766e; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 0.5rem;}
+    </style>
+</head>
+<body>
+    <div class="doc-container">
+        <div class="header">
+            <div>
+                <h1 class="title">Stakeholder Matrix</h1>
+                <div style="color: #64748b; font-size: 1.1rem;">Survey & Analysis of GMS Project Stakeholders (Fitness/Gym SMB)</div>
+            </div>
+            <div>
+                <span class="status-draft">Version: v0.1</span>
+            </div>
+        </div>
+
+        <h2>Power/Interest Grid Analysis</h2>
+        <p>Mapping the involvement of individuals and external users interacting with the lean Gym Management System (MVP Scope).</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th width="20%">Stakeholder / Role</th>
+                    <th width="10%">Power</th>
+                    <th width="10%">Interest</th>
+                    <th width="30%">Objectives & Expectations</th>
+                    <th width="30%">BA Management Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="role">Sponsor / Decider</span><br/>
+                        <b>Gym Owner / Director</b>
+                    </td>
+                    <td><span class="tag high">High</span></td>
+                    <td><span class="tag high">High</span></td>
+                    <td>Requires halting revenue leakage from unauthorized access (expired memberships) and increasing renewal retention rates by 20%.</td>
+                    <td><strong>Manage Closely:</strong> Provide regular dashboard updates on PT package sales, active memberships, and the volume of automated renewal warnings.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="role">Key User</span><br/>
+                        <b>Front-Desk Receptionist</b>
+                    </td>
+                    <td><span class="tag medium">Med</span></td>
+                    <td><span class="tag high">High</span></td>
+                    <td>Needs an extremely fast Check-In verification tool (under 1 second using barcode or phone number) to avoid bottlenecks at the physical entrance.</td>
+                    <td><strong>Keep Satisfied:</strong> Involve them during UI/UX validation to ensure the binary visual cues (Red/Green) are intuitive and instantly readable on their monitors.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="role">Key User</span><br/>
+                        <b>Personal Trainers (PTs)</b>
+                    </td>
+                    <td><span class="tag high">High</span></td>
+                    <td><span class="tag medium">Med</span></td>
+                    <td>Requires a quick mobile-web UI to log completed sessions to avert payment discrepancies with clients without dealing with physical punch cards.</td>
+                    <td><strong>Consult:</strong> Simplify the session deduction workflow massively for mobile screens. Assure them this protects their commission payout integrity.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="role">External User</span><br/>
+                        <b>Gym Members / Clients</b>
+                    </td>
+                    <td><span class="tag low">Low</span></td>
+                    <td><span class="tag high">High</span></td>
+                    <td>Expects clear, incontestable notifications whenever a PT session is deducted. Dislikes disputes over remaining high-ticket PTC sessions.</td>
+                    <td><strong>Monitor (Design Focus):</strong> Automate instantaneous notification dispatches (e.g., Zalo/SMS) immediately after a PT logs a session.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="background: #f0fdfa; border-left: 4px solid #0f766e; padding: 1.5rem; margin-top: 2rem;">
+            <p style="margin: 0;"><strong>📝 BA Note:</strong> Unlike premium systems with expensive turnstiles (CapEx hardware), this MVP relies entirely on software UX (virtual barcodes and rapid UI cues) to enforce access control. Receptionists are the primary operational gatekeepers.</p>
+        </div>
+    </div>
+</body>
+</html>

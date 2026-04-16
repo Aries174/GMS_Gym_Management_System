@@ -1,0 +1,32 @@
+flowchart LR
+    %% Định dạng phong cách
+    classDef actor fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a,font-weight:bold;
+    classDef usecase fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e,font-weight:bold;
+    classDef include fill:none,stroke:none,color:#64748b,font-style:italic;
+    
+    %% Actors
+    Recep["👤 Front-Desk Receptionist"]:::actor
+    Member["👤 Gym Member / Client"]:::actor
+
+    %% System Boundary
+    subgraph GMS["GMS - Access Compliance Module"]
+        direction TB
+        UC1(["UC-01: Check-in Member"]):::usecase
+        UC1_1(["Scan Virtual Barcode"]):::usecase
+        UC1_2(["Enter Phone Number"]):::usecase
+        UC1_3(["Validate Membership Status"]):::usecase
+        UC1_4(["Display Binary Core Signal\n(Green/Red)"]):::usecase
+    end
+
+    %% Mối quan hệ tương tác
+    Member -. "Cung cấp Mã ảo/SĐT\n(Thao tác ngoài hệ thống)" .-> Recep
+    
+    Recep -->|Initiates| UC1
+    
+    %% Extend: Các cách nhập liệu hợp lệ để thực thi Check-in
+    UC1_1 -. "<< extend >>" .-> UC1
+    UC1_2 -. "<< extend >>" .-> UC1
+    
+    %% Include: Các tiến trình ngầm bắt buộc
+    UC1 -. "<< include >>" .-> UC1_3
+    UC1_3 -. "<< include >>" .-> UC1_4
